@@ -1,0 +1,950 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SafetySpeak - Nissan ESL Lesson</title>
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        nissan: {
+                            yellow: '#FFC000',
+                            red: '#C8102E',
+                            dark: '#1F2937',
+                            light: '#F3F4F6'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body { font-family: 'Inter', sans-serif; background-color: #f8fafc; }
+        .tab-content { display: none; }
+        .tab-content.active { display: block; animation: fadeIn 0.4s ease-in-out; }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .flashcard-inner {
+            transition: transform 0.6s;
+            transform-style: preserve-3d;
+        }
+        .flashcard.flipped .flashcard-inner {
+            transform: rotateY(180deg);
+        }
+        .flashcard-front, .flashcard-back {
+            backface-visibility: hidden;
+            -webkit-backface-visibility: hidden;
+        }
+        .flashcard-back {
+            transform: rotateY(180deg);
+        }
+        .pulse-animation {
+            animation: pulse 2s infinite;
+        }
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+    </style>
+</head>
+<body class="text-slate-800 antialiased pb-20">
+
+    <header class="bg-nissan-dark text-white sticky top-0 z-50 shadow-md">
+        <div class="max-w-4xl mx-auto px-4 py-4">
+            <div class="flex items-center justify-between mb-4">
+                <h1 class="text-2xl font-bold tracking-tight"><i class="fa-solid fa-hard-hat text-nissan-yellow mr-2"></i> SafetySpeak</h1>
+                <span class="bg-nissan-yellow text-nissan-dark text-xs font-bold px-2 py-1 rounded">ESL Level 1</span>
+            </div>
+            
+            <!-- Progress Tabs -->
+            <div class="flex justify-between border-b border-gray-600">
+                <button onclick="switchTab('learn')" id="tab-learn" class="w-1/4 py-2 text-center border-b-4 border-nissan-yellow font-bold text-nissan-yellow transition">
+                    1. Learn
+                </button>
+                <button onclick="switchTab('listen')" id="tab-listen" class="w-1/4 py-2 text-center border-b-4 border-transparent text-gray-400 font-semibold transition">
+                    2. Listen
+                </button>
+                <button onclick="switchTab('speak')" id="tab-speak" class="w-1/4 py-2 text-center border-b-4 border-transparent text-gray-400 font-semibold transition">
+                    3. Speak
+                </button>
+                <button onclick="switchTab('quiz')" id="tab-quiz" class="w-1/4 py-2 text-center border-b-4 border-transparent text-gray-400 font-semibold transition">
+                    4. Quiz
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-4xl mx-auto px-4 py-6">
+
+        <section id="content-learn" class="tab-content active">
+            <h2 class="text-xl font-bold mb-4 border-l-4 border-nissan-yellow pl-3">Vocabulary Pre-Teaching</h2>
+            <p class="text-sm text-gray-600 mb-6">Tap the cards to see the English word.</p>
+            
+            <!-- Flashcards Grid -->
+            <div class="grid grid-cols-2 md:grid-cols-3 gap-4 mb-8">
+                <!-- Card 1 -->
+                <div class="flashcard cursor-pointer h-32 relative perspective-1000" onclick="this.classList.toggle('flipped')">
+                    <div class="flashcard-inner w-full h-full absolute transition-transform duration-500 rounded-xl shadow-md">
+                        <div class="flashcard-front bg-white absolute w-full h-full flex flex-col items-center justify-center rounded-xl border-2 border-gray-200">
+                            <i class="fa-solid fa-shoe-prints text-4xl text-gray-700 mb-2"></i>
+                            <span class="text-xs font-semibold text-gray-500">Tap to flip</span>
+                        </div>
+                        <div class="flashcard-back bg-blue-100 absolute w-full h-full flex flex-col items-center justify-center rounded-xl border-2 border-blue-300">
+                            <h3 class="text-2xl font-bold text-blue-900">Boots</h3>
+                            <p class="text-sm text-blue-700 mt-1">Safety shoes</p>
+                        </div>
+                    </div>
+                </div>
+                <!-- Card 2 -->
+                <div class="flashcard cursor-pointer h-32 relative perspective-1000" onclick="this.classList.toggle('flipped')">
+                    <div class="flashcard-inner w-full h-full absolute transition-transform duration-500 rounded-xl shadow-md">
+                        <div class="flashcard-front bg-white absolute w-full h-full flex flex-col items-center justify-center rounded-xl border-2 border-gray-200">
+                            <i class="fa-solid fa-glasses text-4xl text-gray-700 mb-2"></i>
+                            <span class="text-xs font-semibold text-gray-500">Tap to flip</span>
+                        </div>
+                        <div class="flashcard-back bg-blue-100 absolute w-full h-full flex flex-col items-center justify-center rounded-xl border-2 border-blue-300">
+                            <h3 class="text-2xl font-bold text-blue-900">Glasses</h3>
+                            <p class="text-sm text-blue-700 mt-1">For your eyes</p>
+                        </div>
+                    </div>
+                </div>
+                <!-- Card 3 -->
+                <div class="flashcard cursor-pointer h-32 relative perspective-1000" onclick="this.classList.toggle('flipped')">
+                    <div class="flashcard-inner w-full h-full absolute transition-transform duration-500 rounded-xl shadow-md">
+                        <div class="flashcard-front bg-white absolute w-full h-full flex flex-col items-center justify-center rounded-xl border-2 border-gray-200">
+                            <i class="fa-solid fa-triangle-exclamation text-4xl text-nissan-red mb-2"></i>
+                            <span class="text-xs font-semibold text-gray-500">Tap to flip</span>
+                        </div>
+                        <div class="flashcard-back bg-red-100 absolute w-full h-full flex flex-col items-center justify-center rounded-xl border-2 border-red-300">
+                            <h3 class="text-2xl font-bold text-red-900">Hazard</h3>
+                            <p class="text-sm text-red-700 mt-1">Danger!</p>
+                        </div>
+                    </div>
+                </div>
+                <!-- Card 4 -->
+                <div class="flashcard cursor-pointer h-32 relative perspective-1000" onclick="this.classList.toggle('flipped')">
+                    <div class="flashcard-inner w-full h-full absolute transition-transform duration-500 rounded-xl shadow-md">
+                        <div class="flashcard-front bg-white absolute w-full h-full flex flex-col items-center justify-center rounded-xl border-2 border-gray-200">
+                            <i class="fa-solid fa-walkie-talkie text-4xl text-gray-700 mb-2"></i>
+                            <span class="text-xs font-semibold text-gray-500">Tap to flip</span>
+                        </div>
+                        <div class="flashcard-back bg-green-100 absolute w-full h-full flex flex-col items-center justify-center rounded-xl border-2 border-green-300">
+                            <h3 class="text-2xl font-bold text-green-900">Report</h3>
+                            <p class="text-sm text-green-700 mt-1">Tell the boss</p>
+                        </div>
+                    </div>
+                </div>
+                <!-- Card 5 -->
+                <div class="flashcard cursor-pointer h-32 relative perspective-1000" onclick="this.classList.toggle('flipped')">
+                    <div class="flashcard-inner w-full h-full absolute transition-transform duration-500 rounded-xl shadow-md">
+                        <div class="flashcard-front bg-white absolute w-full h-full flex flex-col items-center justify-center rounded-xl border-2 border-gray-200">
+                            <i class="fa-solid fa-mug-hot text-4xl text-gray-700 mb-2"></i>
+                            <span class="text-xs font-semibold text-gray-500">Tap to flip</span>
+                        </div>
+                        <div class="flashcard-back bg-yellow-100 absolute w-full h-full flex flex-col items-center justify-center rounded-xl border-2 border-yellow-300">
+                            <h3 class="text-xl font-bold text-yellow-900">Breakroom</h3>
+                            <p class="text-sm text-yellow-700 mt-1">Cafeteria</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <h2 class="text-xl font-bold mb-4 border-l-4 border-nissan-yellow pl-3">Grammar Rules</h2>
+            <div class="bg-white rounded-xl shadow-sm border border-gray-200 overflow-hidden mb-8">
+                <table class="w-full text-left border-collapse">
+                    <thead>
+                        <tr class="bg-gray-100">
+                            <th class="p-3 border-b text-sm font-semibold text-gray-600">Type</th>
+                            <th class="p-3 border-b text-sm font-semibold text-gray-600">Grammar</th>
+                            <th class="p-3 border-b text-sm font-semibold text-gray-600 hidden md:table-cell">Example</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="border-b hover:bg-gray-50">
+                            <td class="p-3"><span class="inline-block w-3 h-3 rounded-full bg-green-500 mr-2"></span>Yes / Need to</td>
+                            <td class="p-3 font-bold text-green-700">Must / Have to</td>
+                            <td class="p-3 text-sm text-gray-600 hidden md:table-cell">You <em>must</em> wear glasses.</td>
+                        </tr>
+                        <tr class="border-b hover:bg-gray-50">
+                            <td class="p-3"><span class="inline-block w-3 h-3 rounded-full bg-red-500 mr-2"></span>No / Bad</td>
+                            <td class="p-3 font-bold text-red-600">Mustn't</td>
+                            <td class="p-3 text-sm text-gray-600 hidden md:table-cell">You <em>mustn't</em> run.</td>
+                        </tr>
+                        <tr class="hover:bg-gray-50">
+                            <td class="p-3"><span class="inline-block w-3 h-3 rounded-full bg-blue-500 mr-2"></span>Not necessary</td>
+                            <td class="p-3 font-bold text-blue-600">Don't have to</td>
+                            <td class="p-3 text-sm text-gray-600 hidden md:table-cell">You <em>don't have to</em> work Sunday.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div id="quickCheckContainer" class="bg-indigo-50 rounded-xl p-5 border-2 border-indigo-100 text-center relative overflow-hidden">
+                <h3 class="font-bold text-lg mb-2 text-indigo-900">Quick Check! <span id="qcProgress" class="text-sm font-normal text-indigo-600">(1/5)</span></h3>
+                
+                <div id="qcQuizArea">
+                    <p id="qcQuestionText" class="text-xl font-medium mb-6 bg-white p-3 rounded shadow-sm border border-indigo-100">"You _____ wear safety boots on the floor."</p>
+                    <div class="flex gap-4 justify-center">
+                        <button onclick="answerQC(true)" class="flex-1 bg-green-500 hover:bg-green-600 text-white font-bold py-4 rounded-xl shadow-md transition transform active:scale-95 text-lg">
+                            YES! (Must)
+                        </button>
+                        <button onclick="answerQC(false)" class="flex-1 bg-red-500 hover:bg-red-600 text-white font-bold py-4 rounded-xl shadow-md transition transform active:scale-95 text-lg">
+                            NO! (Mustn't)
+                        </button>
+                    </div>
+                </div>
+
+                <div id="qcResultArea" class="hidden flex flex-col items-center justify-center">
+                    <div id="qcScoreCircle" class="w-20 h-20 rounded-full flex items-center justify-center text-3xl font-bold text-white mb-3 shadow-lg"></div>
+                    <h4 id="qcFeedbackTitle" class="text-xl font-bold text-indigo-900 mb-2"></h4>
+                    <p id="qcFeedbackText" class="text-gray-700 mb-4"></p>
+                    <button onclick="resetQC()" class="bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-2 px-6 rounded-lg transition">
+                        Try Again
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <section id="content-listen" class="tab-content">
+            <!-- Audio Player -->
+            <div class="bg-white rounded-xl shadow-md p-5 mb-8 border border-gray-200">
+                <div class="flex items-center gap-4 mb-4">
+                    <div class="w-12 h-12 bg-nissan-yellow rounded-full flex items-center justify-center text-nissan-dark text-xl">
+                        <i class="fa-solid fa-headphones"></i>
+                    </div>
+                    <div>
+                        <h2 class="text-xl font-bold">Safety at Nissan</h2>
+                        <p class="text-sm text-gray-500">Listen carefully to the rules.</p>
+                    </div>
+                </div>
+                
+                <audio id="lessonAudio" controls class="w-full mb-3 rounded-lg bg-gray-100">
+                    <source src="Generated Audio August 08, 2026 - 12_25AM.wav" type="audio/wav">
+                    Your browser does not support the audio element.
+                </audio>
+                
+                <div class="flex justify-between items-center mt-2">
+                    <button onclick="toggleTranscript()" class="text-sm text-blue-600 hover:text-blue-800 font-semibold transition flex items-center gap-1">
+                        <i id="transcriptIcon" class="fa-solid fa-chevron-down"></i> Show Transcript
+                    </button>
+                    <button onclick="toggleAudioSpeed()" id="speedBtn" class="text-xs bg-gray-200 hover:bg-gray-300 text-gray-800 font-semibold py-1 px-3 rounded-full transition">
+                        Speed: 1x (Normal)
+                    </button>
+                </div>
+
+                <div id="audioTranscript" class="hidden mt-4 p-4 bg-gray-50 rounded-lg border border-gray-200 text-gray-700 text-sm leading-relaxed italic">
+                    "Hello Nissan team. Listen to the safety rules. First, you must wear your safety boots and safety glasses on the floor. Second, you mustn't use your cell phone near the machines. It is very dangerous. Third, if you see a problem, you have to tell your supervisor now. Finally, a note. You don't have to wear your safety vest in the cafeteria, but you must wear it in logistics."
+                </div>
+            </div>
+
+            <div class="mb-8">
+                <h3 class="text-lg font-bold mb-3 border-l-4 border-blue-500 pl-3">Task A: Listen 1 Time</h3>
+                <p class="mb-4 text-gray-700">What is this audio about?</p>
+                <div class="flex flex-col sm:flex-row gap-3">
+                    <button onclick="checkTaskA(this, false)" class="task-a-btn flex-1 bg-white border-2 border-gray-200 p-4 rounded-xl font-semibold text-gray-700 hover:bg-gray-50 transition flex flex-col items-center gap-2">
+                        <i class="fa-solid fa-gears text-2xl text-blue-500"></i> Car Parts
+                    </button>
+                    <button onclick="checkTaskA(this, false)" class="task-a-btn flex-1 bg-white border-2 border-gray-200 p-4 rounded-xl font-semibold text-gray-700 hover:bg-gray-50 transition flex flex-col items-center gap-2">
+                        <i class="fa-solid fa-utensils text-2xl text-orange-500"></i> Cafeteria Menu
+                    </button>
+                    <button onclick="checkTaskA(this, true)" class="task-a-btn flex-1 bg-white border-2 border-gray-200 p-4 rounded-xl font-semibold text-gray-700 hover:bg-gray-50 transition flex flex-col items-center gap-2">
+                        <i class="fa-solid fa-hard-hat text-2xl text-nissan-yellow"></i> Safety Rules
+                    </button>
+                </div>
+            </div>
+
+            <div>
+                <h3 class="text-lg font-bold mb-3 border-l-4 border-green-500 pl-3">Task B: Listen 2 Times</h3>
+                <p class="mb-4 text-gray-700">Select the correct answer for each question.</p>
+                
+                <div class="bg-white rounded-xl shadow-sm border border-gray-200 p-4 md:p-6 space-y-5">
+                    <!-- Q1 -->
+                    <div class="flex flex-col md:flex-row md:items-center justify-between gap-2 border-b border-gray-100 pb-4">
+                        <label class="font-medium text-gray-800">1. What two things <strong class="text-green-600">must</strong> you wear?</label>
+                        <select id="q1" class="border-2 border-gray-300 rounded-lg p-2 bg-gray-50 focus:border-nissan-yellow focus:ring-0 outline-none w-full md:w-48 text-sm">
+                            <option value="">-- Select Answer --</option>
+                            <option value="cafeteria">Cafeteria</option>
+                            <option value="cellphone">Cell phone</option>
+                            <option value="supervisor">Tell supervisor</option>
+                            <option value="boots">Boots and glasses</option>
+                        </select>
+                    </div>
+                    <!-- Q2 -->
+                    <div class="flex flex-col md:flex-row md:items-center justify-between gap-2 border-b border-gray-100 pb-4">
+                        <label class="font-medium text-gray-800">2. What <strong class="text-red-600">mustn't</strong> you use near machines?</label>
+                        <select id="q2" class="border-2 border-gray-300 rounded-lg p-2 bg-gray-50 focus:border-nissan-yellow focus:ring-0 outline-none w-full md:w-48 text-sm">
+                            <option value="">-- Select Answer --</option>
+                            <option value="cellphone">Cell phone</option>
+                            <option value="boots">Boots and glasses</option>
+                            <option value="cafeteria">Cafeteria</option>
+                            <option value="supervisor">Tell supervisor</option>
+                        </select>
+                    </div>
+                    <!-- Q3 -->
+                    <div class="flex flex-col md:flex-row md:items-center justify-between gap-2 border-b border-gray-100 pb-4">
+                        <label class="font-medium text-gray-800">3. What <strong class="text-green-600">have to</strong> you do if there is a problem?</label>
+                        <select id="q3" class="border-2 border-gray-300 rounded-lg p-2 bg-gray-50 focus:border-nissan-yellow focus:ring-0 outline-none w-full md:w-48 text-sm">
+                            <option value="">-- Select Answer --</option>
+                            <option value="cafeteria">Cafeteria</option>
+                            <option value="supervisor">Tell supervisor</option>
+                            <option value="boots">Boots and glasses</option>
+                            <option value="cellphone">Cell phone</option>
+                        </select>
+                    </div>
+                    <!-- Q4 -->
+                    <div class="flex flex-col md:flex-row md:items-center justify-between gap-2 pb-2">
+                        <label class="font-medium text-gray-800">4. Where <strong class="text-blue-600">don't you have to</strong> wear a vest?</label>
+                        <select id="q4" class="border-2 border-gray-300 rounded-lg p-2 bg-gray-50 focus:border-nissan-yellow focus:ring-0 outline-none w-full md:w-48 text-sm">
+                            <option value="">-- Select Answer --</option>
+                            <option value="supervisor">Tell supervisor</option>
+                            <option value="boots">Boots and glasses</option>
+                            <option value="cafeteria">Cafeteria</option>
+                            <option value="cellphone">Cell phone</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <button onclick="checkTaskB()" class="mt-6 w-full bg-nissan-dark hover:bg-gray-800 text-white font-bold py-3 px-4 rounded-xl shadow transition">
+                    Check Answers
+                </button>
+            </div>
+        </section>
+
+        <section id="content-speak" class="tab-content">
+            <h2 class="text-xl font-bold mb-2 border-l-4 border-nissan-yellow pl-3">Group Speaking Task</h2>
+            <p class="text-gray-600 mb-6">Select your work area and write your rules to share with the class.</p>
+            
+            <!-- Area Selection -->
+            <div class="grid grid-cols-3 gap-2 mb-6">
+                <button onclick="selectArea('Stamping', this)" class="area-btn bg-white border-2 border-gray-300 py-3 rounded-lg font-bold text-gray-700 hover:border-nissan-yellow transition">
+                    Stamping
+                </button>
+                <button onclick="selectArea('Assembly', this)" class="area-btn bg-white border-2 border-gray-300 py-3 rounded-lg font-bold text-gray-700 hover:border-nissan-yellow transition">
+                    Assembly
+                </button>
+                <button onclick="selectArea('Logistics', this)" class="area-btn bg-white border-2 border-gray-300 py-3 rounded-lg font-bold text-gray-700 hover:border-nissan-yellow transition">
+                    Logistics
+                </button>
+            </div>
+
+            <!-- Sentence Builder -->
+            <div id="sentenceBuilder" class="bg-nissan-dark text-white rounded-xl p-5 shadow-lg hidden">
+                <h3 class="text-xl font-bold mb-4 text-nissan-yellow border-b border-gray-600 pb-2">My Area: <span id="displayArea">...</span></h3>
+                
+                <div class="space-y-5">
+                    <div>
+                        <label class="block text-sm font-semibold mb-1 text-gray-300">Rule 1 (Obligation)</label>
+                        <div class="flex items-center text-lg">
+                            <span class="mr-2">In my area, I <strong class="text-green-400">have to</strong></span>
+                            <input type="text" placeholder="e.g. wear a hard hat" class="flex-1 bg-gray-700 border-b-2 border-gray-500 focus:border-nissan-yellow outline-none px-2 py-1 text-white placeholder-gray-400 rounded-t">
+                        </div>
+                    </div>
+                    
+                    <div>
+                        <label class="block text-sm font-semibold mb-1 text-gray-300">Rule 2 (Mandatory)</label>
+                        <div class="flex items-center text-lg">
+                            <span class="mr-2">In my area, I <strong class="text-green-400">must</strong></span>
+                            <input type="text" placeholder="e.g. check the machine" class="flex-1 bg-gray-700 border-b-2 border-gray-500 focus:border-nissan-yellow outline-none px-2 py-1 text-white placeholder-gray-400 rounded-t">
+                        </div>
+                    </div>
+                    
+                    <div>
+                        <label class="block text-sm font-semibold mb-1 text-gray-300">Rule 3 (Prohibited)</label>
+                        <div class="flex flex-wrap items-center text-lg">
+                            <span class="mr-2">In my area, I <strong class="text-red-400">mustn't</strong></span>
+                            <input type="text" placeholder="e.g. run" class="flex-1 min-w-[200px] bg-gray-700 border-b-2 border-gray-500 focus:border-nissan-yellow outline-none px-2 py-1 text-white placeholder-gray-400 rounded-t">
+                        </div>
+                    </div>
+                </div>
+
+                <button onclick="finishLesson()" class="mt-8 w-full bg-nissan-yellow hover:bg-yellow-500 text-nissan-dark font-bold py-4 rounded-xl shadow-lg transition transform active:scale-95 text-lg pulse-animation">
+                    <i class="fa-solid fa-hand text-xl mr-2"></i> Raise Hand to Speak
+                </button>
+            </div>
+        </section>
+
+        <section id="content-quiz" class="tab-content">
+            <h2 class="text-xl font-bold mb-4 border-l-4 border-nissan-yellow pl-3">Final Quiz & AI Tutor</h2>
+            
+            <div id="quizFormArea" class="bg-white rounded-xl shadow-sm border border-gray-200 p-5 md:p-6 mb-8">
+                <div class="mb-6 space-y-4">
+                    <div>
+                        <label class="block text-sm font-bold text-gray-700 mb-1">Complete Name</label>
+                        <input type="text" id="studentName" class="w-full border-2 border-gray-300 rounded-lg p-2 focus:border-nissan-yellow outline-none" placeholder="e.g. Maria Gonzalez">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-bold text-gray-700 mb-1">Group / Area</label>
+                        <select id="studentGroup" class="w-full border-2 border-gray-300 rounded-lg p-2 focus:border-nissan-yellow outline-none bg-white">
+                            <option value="">-- Select Group --</option>
+                            <option value="Group C">Group C</option>
+                            <option value="Group D">Group D</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="mb-6 space-y-5 border-t border-gray-100 pt-5">
+                    <h3 class="font-bold text-lg text-nissan-dark">Part 1 & 2: Knowledge Check</h3>
+                    <div>
+                        <p class="font-medium text-gray-800 mb-2">1. You _____ run in the factory.</p>
+                        <div class="space-y-2">
+                            <label class="flex items-center gap-2 cursor-pointer"><input type="radio" name="quiz_q1" value="incorrect" class="w-4 h-4 text-blue-600"> must</label>
+                            <label class="flex items-center gap-2 cursor-pointer"><input type="radio" name="quiz_q1" value="correct" class="w-4 h-4 text-blue-600"> mustn't</label>
+                            <label class="flex items-center gap-2 cursor-pointer"><input type="radio" name="quiz_q1" value="incorrect" class="w-4 h-4 text-blue-600"> don't have to</label>
+                        </div>
+                    </div>
+                    <div>
+                        <p class="font-medium text-gray-800 mb-2">2. What two things must you wear on the floor?</p>
+                        <div class="space-y-2">
+                            <label class="flex items-center gap-2 cursor-pointer"><input type="radio" name="quiz_q2" value="incorrect" class="w-4 h-4 text-blue-600"> Cell phone and vest</label>
+                            <label class="flex items-center gap-2 cursor-pointer"><input type="radio" name="quiz_q2" value="correct" class="w-4 h-4 text-blue-600"> Safety boots and glasses</label>
+                            <label class="flex items-center gap-2 cursor-pointer"><input type="radio" name="quiz_q2" value="incorrect" class="w-4 h-4 text-blue-600"> Earplugs and hat</label>
+                        </div>
+                    </div>
+                    <div>
+                        <p class="font-medium text-gray-800 mb-2">3. If you see a problem, you _____ tell your supervisor.</p>
+                        <div class="space-y-2">
+                            <label class="flex items-center gap-2 cursor-pointer"><input type="radio" name="quiz_q3" value="correct" class="w-4 h-4 text-blue-600"> have to</label>
+                            <label class="flex items-center gap-2 cursor-pointer"><input type="radio" name="quiz_q3" value="incorrect" class="w-4 h-4 text-blue-600"> mustn't</label>
+                            <label class="flex items-center gap-2 cursor-pointer"><input type="radio" name="quiz_q3" value="incorrect" class="w-4 h-4 text-blue-600"> don't have to</label>
+                        </div>
+                    </div>
+                    <div>
+                        <p class="font-medium text-gray-800 mb-2">4. You _____ use your cell phone near the machines.</p>
+                        <div class="space-y-2">
+                            <label class="flex items-center gap-2 cursor-pointer"><input type="radio" name="quiz_q4" value="incorrect" class="w-4 h-4 text-blue-600"> must</label>
+                            <label class="flex items-center gap-2 cursor-pointer"><input type="radio" name="quiz_q4" value="correct" class="w-4 h-4 text-blue-600"> mustn't</label>
+                            <label class="flex items-center gap-2 cursor-pointer"><input type="radio" name="quiz_q4" value="incorrect" class="w-4 h-4 text-blue-600"> have to</label>
+                        </div>
+                    </div>
+                    <div>
+                        <p class="font-medium text-gray-800 mb-2">5. In the cafeteria, you _____ wear your safety vest.</p>
+                        <div class="space-y-2">
+                            <label class="flex items-center gap-2 cursor-pointer"><input type="radio" name="quiz_q5" value="incorrect" class="w-4 h-4 text-blue-600"> must</label>
+                            <label class="flex items-center gap-2 cursor-pointer"><input type="radio" name="quiz_q5" value="incorrect" class="w-4 h-4 text-blue-600"> mustn't</label>
+                            <label class="flex items-center gap-2 cursor-pointer"><input type="radio" name="quiz_q5" value="correct" class="w-4 h-4 text-blue-600"> don't have to</label>
+                        </div>
+                    </div>
+                    <div>
+                        <p class="font-medium text-gray-800 mb-2">6. What is a "hazard"?</p>
+                        <div class="space-y-2">
+                            <label class="flex items-center gap-2 cursor-pointer"><input type="radio" name="quiz_q6" value="correct" class="w-4 h-4 text-blue-600"> A danger!</label>
+                            <label class="flex items-center gap-2 cursor-pointer"><input type="radio" name="quiz_q6" value="incorrect" class="w-4 h-4 text-blue-600"> A breakroom</label>
+                            <label class="flex items-center gap-2 cursor-pointer"><input type="radio" name="quiz_q6" value="incorrect" class="w-4 h-4 text-blue-600"> A safety boot</label>
+                        </div>
+                    </div>
+                    <div>
+                        <p class="font-medium text-gray-800 mb-2">7. You _____ wear your safety vest in logistics.</p>
+                        <div class="space-y-2">
+                            <label class="flex items-center gap-2 cursor-pointer"><input type="radio" name="quiz_q7" value="correct" class="w-4 h-4 text-blue-600"> must</label>
+                            <label class="flex items-center gap-2 cursor-pointer"><input type="radio" name="quiz_q7" value="incorrect" class="w-4 h-4 text-blue-600"> mustn't</label>
+                            <label class="flex items-center gap-2 cursor-pointer"><input type="radio" name="quiz_q7" value="incorrect" class="w-4 h-4 text-blue-600"> don't have to</label>
+                        </div>
+                    </div>
+                    <div>
+                        <p class="font-medium text-gray-800 mb-2">8. What does "Report" mean?</p>
+                        <div class="space-y-2">
+                            <label class="flex items-center gap-2 cursor-pointer"><input type="radio" name="quiz_q8" value="incorrect" class="w-4 h-4 text-blue-600"> Run fast</label>
+                            <label class="flex items-center gap-2 cursor-pointer"><input type="radio" name="quiz_q8" value="incorrect" class="w-4 h-4 text-blue-600"> Eat lunch</label>
+                            <label class="flex items-center gap-2 cursor-pointer"><input type="radio" name="quiz_q8" value="correct" class="w-4 h-4 text-blue-600"> Tell the boss</label>
+                        </div>
+                    </div>
+                    <div>
+                        <p class="font-medium text-gray-800 mb-2">9. Is it safe to use a cell phone near a machine?</p>
+                        <div class="space-y-2">
+                            <label class="flex items-center gap-2 cursor-pointer"><input type="radio" name="quiz_q9" value="correct" class="w-4 h-4 text-blue-600"> No</label>
+                            <label class="flex items-center gap-2 cursor-pointer"><input type="radio" name="quiz_q9" value="incorrect" class="w-4 h-4 text-blue-600"> Yes</label>
+                            <label class="flex items-center gap-2 cursor-pointer"><input type="radio" name="quiz_q9" value="incorrect" class="w-4 h-4 text-blue-600"> Sometimes</label>
+                        </div>
+                    </div>
+                    <div>
+                        <p class="font-medium text-gray-800 mb-2">10. "Boots" are for your:</p>
+                        <div class="space-y-2">
+                            <label class="flex items-center gap-2 cursor-pointer"><input type="radio" name="quiz_q10" value="incorrect" class="w-4 h-4 text-blue-600"> Eyes</label>
+                            <label class="flex items-center gap-2 cursor-pointer"><input type="radio" name="quiz_q10" value="correct" class="w-4 h-4 text-blue-600"> Feet</label>
+                            <label class="flex items-center gap-2 cursor-pointer"><input type="radio" name="quiz_q10" value="incorrect" class="w-4 h-4 text-blue-600"> Hands</label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mb-6 border-t border-gray-100 pt-5">
+                    <h3 class="font-bold text-lg text-nissan-dark mb-2">Part 3: Speaking Ideas</h3>
+                    <p class="text-sm text-gray-600 mb-3">Write 2 or 3 safety rules for your area. Use words like <em>must, mustn't, have to</em>. An AI Tutor will read them and give you feedback!</p>
+                    <textarea id="quizRules" rows="4" class="w-full border-2 border-gray-300 rounded-lg p-3 focus:border-nissan-yellow outline-none resize-none" placeholder="In my area, I must..."></textarea>
+                </div>
+
+                <button onclick="submitQuiz()" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 rounded-xl shadow transition">
+                    Submit to AI Tutor
+                </button>
+            </div>
+
+            <!-- Loading Area -->
+            <div id="quizLoadingArea" class="hidden text-center py-12 bg-white rounded-xl shadow-sm border border-gray-200 mb-8">
+                <i class="fa-solid fa-spinner fa-spin text-4xl text-blue-500 mb-4"></i>
+                <h3 class="text-xl font-bold text-gray-800">AI Tutor is reviewing your rules...</h3>
+                <p class="text-gray-500 mt-2">Please wait a moment.</p>
+            </div>
+
+            <!-- Results Area -->
+            <div id="quizResultsArea" class="hidden bg-white rounded-xl shadow-sm border border-gray-200 p-6 mb-8 text-center relative overflow-hidden">
+                <div class="absolute top-0 left-0 w-full h-2 bg-green-500"></div>
+                <h2 class="text-2xl font-bold text-gray-800 mb-2">Quiz Complete!</h2>
+                <div class="inline-block bg-gray-100 rounded-full px-6 py-2 mb-6">
+                    <span class="text-gray-600 font-semibold">Your Score:</span>
+                    <span id="resultScore" class="text-xl font-bold text-green-600 ml-2">100%</span>
+                </div>
+                
+                <div class="bg-blue-50 rounded-xl p-5 border border-blue-100 text-left mb-6">
+                    <h3 class="font-bold text-blue-800 mb-2 flex items-center gap-2">
+                        <i class="fa-solid fa-robot text-xl"></i> AI Tutor Feedback
+                    </h3>
+                    <p id="resultFeedback" class="text-gray-700 leading-relaxed italic"></p>
+                </div>
+
+                <button onclick="downloadResultsJPG()" class="w-full bg-nissan-dark hover:bg-gray-800 text-white font-bold py-3 rounded-xl shadow transition flex items-center justify-center gap-2">
+                    <i class="fa-solid fa-download"></i> Download Results (JPG)
+                </button>
+            </div>
+        </section>
+    </main>
+
+    <div id="customModal" class="fixed inset-0 bg-gray-900 bg-opacity-50 z-[100] hidden flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl shadow-2xl max-w-sm w-full overflow-hidden transform scale-95 transition-transform duration-300" id="modalContent">
+            <div id="modalHeader" class="px-6 py-4 text-center">
+                <i id="modalIcon" class="fa-solid fa-circle-check text-5xl mb-2"></i>
+                <h3 id="modalTitle" class="text-2xl font-bold">Success!</h3>
+            </div>
+            <div class="px-6 py-4 text-center text-gray-600" id="modalMessage">
+                Message goes here.
+            </div>
+            <div class="px-6 py-4 bg-gray-50 border-t border-gray-100 flex justify-center">
+                <button onclick="closeModal()" class="bg-gray-800 hover:bg-gray-700 text-white font-bold py-2 px-8 rounded-lg transition">
+                    OK
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // --- Navigation Logic ---
+        function switchTab(tabId) {
+            // Hide all contents
+            document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
+            // Reset all tab buttons
+            document.querySelectorAll('header button').forEach(el => {
+                el.classList.remove('border-nissan-yellow', 'text-nissan-yellow');
+                el.classList.add('border-transparent', 'text-gray-400');
+            });
+
+            // Show selected content
+            document.getElementById(`content-${tabId}`).classList.add('active');
+            
+            // Highlight selected tab
+            const activeTab = document.getElementById(`tab-${tabId}`);
+            activeTab.classList.remove('border-transparent', 'text-gray-400');
+            activeTab.classList.add('border-nissan-yellow', 'text-nissan-yellow');
+            
+            // Scroll to top smoothly
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // --- Custom Modal Logic (No alerts) ---
+        function showModal(title, message, type) {
+            const modal = document.getElementById('customModal');
+            const modalContent = document.getElementById('modalContent');
+            const modalTitle = document.getElementById('modalTitle');
+            const modalMessage = document.getElementById('modalMessage');
+            const modalHeader = document.getElementById('modalHeader');
+            const modalIcon = document.getElementById('modalIcon');
+
+            modalTitle.innerText = title;
+            modalMessage.innerText = message;
+            
+            // Style based on type (success, error, info)
+            modalHeader.className = 'px-6 py-6 text-center text-white';
+            if (type === 'success') {
+                modalHeader.classList.add('bg-green-500');
+                modalIcon.className = 'fa-solid fa-circle-check text-5xl mb-2';
+            } else if (type === 'error') {
+                modalHeader.classList.add('bg-red-500');
+                modalIcon.className = 'fa-solid fa-circle-xmark text-5xl mb-2';
+            } else if (type === 'lessonComplete') {
+                modalHeader.classList.add('bg-nissan-yellow', 'text-nissan-dark');
+                modalIcon.className = 'fa-solid fa-trophy text-5xl mb-2 text-nissan-dark';
+            } else {
+                modalHeader.classList.add('bg-blue-500');
+                modalIcon.className = 'fa-solid fa-circle-info text-5xl mb-2';
+            }
+
+            modal.classList.remove('hidden');
+            // Small delay to allow CSS transition to apply
+            setTimeout(() => {
+                modalContent.classList.remove('scale-95');
+                modalContent.classList.add('scale-100');
+            }, 10);
+        }
+
+        function closeModal() {
+            const modal = document.getElementById('customModal');
+            const modalContent = document.getElementById('modalContent');
+            modalContent.classList.remove('scale-100');
+            modalContent.classList.add('scale-95');
+            setTimeout(() => {
+                modal.classList.add('hidden');
+            }, 200);
+        }
+
+        // --- Stage 1 Logic ---
+        const qcQuestions = [
+            { text: '"You _____ wear safety boots on the floor."', answer: true },
+            { text: '"You _____ run in the factory."', answer: false },
+            { text: '"You _____ use your cell phone near machines."', answer: false },
+            { text: '"You _____ report hazards to your supervisor."', answer: true },
+            { text: '"You _____ wear safety glasses."', answer: true }
+        ];
+        let currentQCIndex = 0;
+        let qcScore = 0;
+
+        function loadQCQuestion() {
+            const q = qcQuestions[currentQCIndex];
+            document.getElementById('qcQuestionText').innerText = q.text;
+            document.getElementById('qcProgress').innerText = `(${currentQCIndex + 1}/${qcQuestions.length})`;
+        }
+
+        function answerQC(isMust) {
+            const q = qcQuestions[currentQCIndex];
+            
+            // Score if correct
+            if (isMust === q.answer) {
+                qcScore++;
+            }
+            
+            currentQCIndex++;
+            
+            // Next question or show results
+            if (currentQCIndex < qcQuestions.length) {
+                loadQCQuestion();
+            } else {
+                showQCResults();
+            }
+        }
+
+        function showQCResults() {
+            document.getElementById('qcQuizArea').classList.add('hidden');
+            const resultArea = document.getElementById('qcResultArea');
+            resultArea.classList.remove('hidden');
+            
+            const scoreCircle = document.getElementById('qcScoreCircle');
+            const feedbackTitle = document.getElementById('qcFeedbackTitle');
+            const feedbackText = document.getElementById('qcFeedbackText');
+            
+            scoreCircle.innerText = `${qcScore}/${qcQuestions.length}`;
+            
+            if (qcScore === qcQuestions.length) {
+                scoreCircle.className = 'w-20 h-20 rounded-full flex items-center justify-center text-3xl font-bold text-white mb-3 bg-green-500 shadow-lg';
+                feedbackTitle.innerText = 'Perfect Safety Record!';
+                feedbackText.innerText = 'You know your safety rules perfectly. Great job!';
+            } else if (qcScore >= 3) {
+                scoreCircle.className = 'w-20 h-20 rounded-full flex items-center justify-center text-3xl font-bold text-white mb-3 bg-yellow-500 shadow-lg';
+                feedbackTitle.innerText = 'Good, but be careful!';
+                feedbackText.innerText = 'You know most rules, but review the ones you missed to stay safe.';
+            } else {
+                scoreCircle.className = 'w-20 h-20 rounded-full flex items-center justify-center text-3xl font-bold text-white mb-3 bg-red-500 shadow-lg';
+                feedbackTitle.innerText = 'Safety Hazard!';
+                feedbackText.innerText = 'Please review the grammar and rules again. Safety is important!';
+            }
+        }
+
+        function resetQC() {
+            currentQCIndex = 0;
+            qcScore = 0;
+            document.getElementById('qcResultArea').classList.add('hidden');
+            document.getElementById('qcQuizArea').classList.remove('hidden');
+            loadQCQuestion();
+        }
+
+        // Initialize the first question when the DOM is loaded
+        document.addEventListener('DOMContentLoaded', () => {
+            loadQCQuestion();
+        });
+
+        // --- Stage 2 Logic ---
+        let isSlowSpeed = false;
+        function toggleAudioSpeed() {
+            const audio = document.getElementById('lessonAudio');
+            const btn = document.getElementById('speedBtn');
+            
+            if (isSlowSpeed) {
+                audio.playbackRate = 1.0;
+                btn.innerText = "Speed: 1x (Normal)";
+                btn.classList.remove('bg-blue-200', 'text-blue-800');
+                btn.classList.add('bg-gray-200', 'text-gray-800');
+            } else {
+                audio.playbackRate = 0.75;
+                btn.innerText = "Speed: 0.75x (Slow)";
+                btn.classList.remove('bg-gray-200', 'text-gray-800');
+                btn.classList.add('bg-blue-200', 'text-blue-800');
+            }
+            isSlowSpeed = !isSlowSpeed;
+        }
+
+        function toggleTranscript() {
+            const transcript = document.getElementById('audioTranscript');
+            const icon = document.getElementById('transcriptIcon');
+            
+            if (transcript.classList.contains('hidden')) {
+                transcript.classList.remove('hidden');
+                icon.classList.remove('fa-chevron-down');
+                icon.classList.add('fa-chevron-up');
+            } else {
+                transcript.classList.add('hidden');
+                icon.classList.remove('fa-chevron-up');
+                icon.classList.add('fa-chevron-down');
+            }
+        }
+
+        function checkTaskA(btnElement, isCorrect) {
+            // Reset all buttons
+            document.querySelectorAll('.task-a-btn').forEach(btn => {
+                btn.classList.remove('border-green-500', 'bg-green-50', 'border-red-500', 'bg-red-50');
+                btn.classList.add('border-gray-200', 'bg-white');
+            });
+
+            if (isCorrect) {
+                btnElement.classList.remove('border-gray-200', 'bg-white');
+                btnElement.classList.add('border-green-500', 'bg-green-50');
+                showModal("Great Job!", "The audio is about Safety Rules.", "success");
+            } else {
+                btnElement.classList.remove('border-gray-200', 'bg-white');
+                btnElement.classList.add('border-red-500', 'bg-red-50');
+            }
+        }
+
+        function checkTaskB() {
+            const a1 = document.getElementById('q1').value;
+            const a2 = document.getElementById('q2').value;
+            const a3 = document.getElementById('q3').value;
+            const a4 = document.getElementById('q4').value;
+
+            // Simple validation to ensure all are answered
+            if (!a1 || !a2 || !a3 || !a4) {
+                showModal("Missing Answers", "Please answer all 4 questions before checking.", "info");
+                return;
+            }
+
+            // Check correct answers (based on lesson plan)
+            let score = 0;
+            if (a1 === 'boots') score++;
+            if (a2 === 'cellphone') score++;
+            if (a3 === 'supervisor') score++;
+            if (a4 === 'cafeteria') score++;
+
+            if (score === 4) {
+                showModal("Perfect Score!", "You got all 4 correct. Great listening!", "success");
+            } else {
+                showModal("Keep Trying", `You got ${score} out of 4 correct. Listen again and fix your answers.`, "error");
+            }
+        }
+
+        // --- Stage 3 Logic ---
+        function selectArea(areaName, btnElement) {
+            // Reset buttons
+            document.querySelectorAll('.area-btn').forEach(btn => {
+                btn.classList.remove('bg-nissan-yellow', 'border-nissan-yellow', 'text-nissan-dark');
+                btn.classList.add('bg-white', 'border-gray-300', 'text-gray-700');
+            });
+
+            // Highlight selected
+            btnElement.classList.remove('bg-white', 'border-gray-300', 'text-gray-700');
+            btnElement.classList.add('bg-nissan-yellow', 'border-nissan-yellow', 'text-nissan-dark');
+
+            // Show sentence builder
+            document.getElementById('displayArea').innerText = areaName;
+            document.getElementById('sentenceBuilder').classList.remove('hidden');
+            
+            // Scroll down a bit to show the builder
+            setTimeout(() => {
+                document.getElementById('sentenceBuilder').scrollIntoView({ behavior: 'smooth', block: 'end' });
+            }, 100);
+        }
+
+        function finishLesson() {
+            // Validate inputs
+            const inputs = document.querySelectorAll('#sentenceBuilder input');
+            let isEmpty = false;
+            inputs.forEach(input => {
+                if (input.value.trim() === '') isEmpty = true;
+            });
+
+            if (isEmpty) {
+                showModal("Almost Ready!", "Please write a rule in all three boxes before raising your hand.", "info");
+                return;
+            }
+
+            showModal("Lesson Complete!", "Excellent job today! Tell the teacher your rules, then move on to the Quiz tab.", "lessonComplete");
+        }
+
+        let finalStudentName = "";
+        let finalStudentGroup = "";
+        let finalQuizScore = 0;
+        let finalAiFeedbackText = "";
+
+        async function submitQuiz() {
+            finalStudentName = document.getElementById('studentName').value.trim();
+            finalStudentGroup = document.getElementById('studentGroup').value;
+            const q1 = document.querySelector('input[name="quiz_q1"]:checked');
+            const q2 = document.querySelector('input[name="quiz_q2"]:checked');
+            const q3 = document.querySelector('input[name="quiz_q3"]:checked');
+            const q4 = document.querySelector('input[name="quiz_q4"]:checked');
+            const q5 = document.querySelector('input[name="quiz_q5"]:checked');
+            const q6 = document.querySelector('input[name="quiz_q6"]:checked');
+            const q7 = document.querySelector('input[name="quiz_q7"]:checked');
+            const q8 = document.querySelector('input[name="quiz_q8"]:checked');
+            const q9 = document.querySelector('input[name="quiz_q9"]:checked');
+            const q10 = document.querySelector('input[name="quiz_q10"]:checked');
+            const rulesText = document.getElementById('quizRules').value.trim();
+
+            if (!finalStudentName || !finalStudentGroup || !q1 || !q2 || !q3 || !q4 || !q5 || !q6 || !q7 || !q8 || !q9 || !q10 || !rulesText) {
+                showModal("Missing Info", "Please answer all 10 questions and fill in your name and group.", "info");
+                return;
+            }
+
+            // Calculate score (10 points each for the 10 multiple choice)
+            finalQuizScore = 0;
+            if (q1.value === "correct") finalQuizScore += 10;
+            if (q2.value === "correct") finalQuizScore += 10;
+            if (q3.value === "correct") finalQuizScore += 10;
+            if (q4.value === "correct") finalQuizScore += 10;
+            if (q5.value === "correct") finalQuizScore += 10;
+            if (q6.value === "correct") finalQuizScore += 10;
+            if (q7.value === "correct") finalQuizScore += 10;
+            if (q8.value === "correct") finalQuizScore += 10;
+            if (q9.value === "correct") finalQuizScore += 10;
+            if (q10.value === "correct") finalQuizScore += 10;
+            
+            // UI Transition
+            document.getElementById('quizFormArea').classList.add('hidden');
+            document.getElementById('quizLoadingArea').classList.remove('hidden');
+
+            // Call Gemini LLM API
+            try {
+                const systemPrompt = "You are a friendly AI English Tutor for factory workers at Nissan. The student has written safety rules for their work area. Give them 2 or 3 short sentences of encouraging feedback. Focus on their use of the grammar words: must, mustn't, have to, and don't have to. Keep your vocabulary very simple (A1/A2 ESL level).";
+                const userQuery = `Student: ${finalStudentName}\nRules:\n${rulesText}`;
+                const apiKey = ""; 
+                const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`;
+
+                const payload = {
+                    contents: [{ parts: [{ text: userQuery }] }],
+                    systemInstruction: { parts: [{ text: systemPrompt }] }
+                };
+
+                const response = await fetch(apiUrl, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+
+                const result = await response.json();
+                finalAiFeedbackText = result.candidates?.[0]?.content?.parts?.[0]?.text || "Great job practicing your English! Keep reviewing your safety rules.";
+                
+            } catch (error) {
+                console.error("AI Error:", error);
+                finalAiFeedbackText = "Great effort! Remember to practice using 'must' and 'mustn't' every day on the factory floor to stay safe.";
+            }
+
+            // Show Results
+            document.getElementById('quizLoadingArea').classList.add('hidden');
+            document.getElementById('quizResultsArea').classList.remove('hidden');
+            
+            document.getElementById('resultScore').innerText = `${finalQuizScore}%`;
+            document.getElementById('resultFeedback').innerText = finalAiFeedbackText;
+        }
+
+        // Helper to wrap text on canvas
+        function wrapText(context, text, x, y, maxWidth, lineHeight) {
+            const words = text.split(' ');
+            let line = '';
+            for(let n = 0; n < words.length; n++) {
+                const testLine = line + words[n] + ' ';
+                const metrics = context.measureText(testLine);
+                const testWidth = metrics.width;
+                if (testWidth > maxWidth && n > 0) {
+                    context.fillText(line, x, y);
+                    line = words[n] + ' ';
+                    y += lineHeight;
+                } else {
+                    line = testLine;
+                }
+            }
+            context.fillText(line, x, y);
+        }
+
+        function downloadResultsJPG() {
+            const canvas = document.createElement('canvas');
+            canvas.width = 800;
+            canvas.height = 600;
+            const ctx = canvas.getContext('2d');
+
+            // White Background
+            ctx.fillStyle = '#f8fafc';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+            // Header Banner
+            ctx.fillStyle = '#1F2937'; // nissan-dark
+            ctx.fillRect(0, 0, canvas.width, 100);
+            
+            ctx.fillStyle = '#FFC000'; // nissan-yellow
+            ctx.font = 'bold 36px Arial';
+            ctx.textAlign = 'center';
+            ctx.fillText('SafetySpeak Quiz Results', 400, 60);
+
+            // Student Info
+            ctx.fillStyle = '#1F2937';
+            ctx.textAlign = 'left';
+            ctx.font = 'bold 26px Arial';
+            ctx.fillText(`Student: ${finalStudentName}`, 50, 160);
+            ctx.fillText(`Group/Area: ${finalStudentGroup}`, 50, 210);
+            
+            // Score
+            ctx.font = 'bold 32px Arial';
+            ctx.fillStyle = finalQuizScore === 100 ? '#10B981' : '#F59E0B'; // Green if 100%, else Yellow/Orange
+            ctx.fillText(`Score: ${finalQuizScore}%`, 50, 280);
+
+            // AI Feedback Title
+            ctx.fillStyle = '#2563EB'; // Blue
+            ctx.font = 'bold 24px Arial';
+            ctx.fillText('AI Tutor Feedback:', 50, 350);
+
+            // AI Feedback Text (Wrapped)
+            ctx.fillStyle = '#4B5563'; // Gray
+            ctx.font = 'italic 20px Arial';
+            wrapText(ctx, finalAiFeedbackText, 50, 390, 700, 30);
+
+            // Footer / Watermark
+            ctx.fillStyle = '#9CA3AF';
+            ctx.font = '16px Arial';
+            ctx.textAlign = 'center';
+            ctx.fillText('Nissan ESL Level 1 - SafetySpeak', 400, 560);
+
+            // Trigger Download
+            const dataUrl = canvas.toDataURL('image/jpeg', 0.9);
+            const link = document.createElement('a');
+            link.download = `SafetySpeak_Results_${finalStudentName.replace(/\s+/g, '_')}.jpg`;
+            link.href = dataUrl;
+            link.click();
+        }
+    </script>
+</body>
+</html>
